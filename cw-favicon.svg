@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Christopher Weems">
+<title>Christopher Weems</title>
+<g transform="translate(-46.9,-26.1) scale(0.46)">
+<path d="M125,90 A58,58 0 1,0 125,170" fill="none" stroke="#185FA5" stroke-width="17" stroke-linecap="round"/>
+<path d="M140,78 L160,182 L182,118 L200,182" fill="none" stroke="#1a1a1a" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="200,182 216.6,154 196.1,149.3" fill="#1a1a1a"/>
+<polygon points="216.6,154 196.1,149.3 214.6,66.4 235.1,71.1" fill="#D8392B"/>
+<polygon points="219.4,141.2 198.9,136.5 201.6,124.4 222.1,129.1" fill="#F2B417"/>
+</g>
+</svg>

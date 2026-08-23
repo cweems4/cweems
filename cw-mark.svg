@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="Christopher Weems">
+<title>Christopher Weems</title>
+<rect x="10" y="10" width="240" height="240" rx="30" fill="none" stroke="#cbc6bd" stroke-width="3"/>
+<g fill="none" stroke="#cbc6bd" stroke-width="2.5" stroke-linecap="round">
+<path d="M34,34 L34,50 L52,50"/>
+<path d="M226,34 L226,50 L208,50"/>
+<path d="M34,226 L34,210 L52,210"/>
+<path d="M226,226 L226,210 L208,210"/>
+</g>
+<path d="M125,90 A58,58 0 1,0 125,170" fill="none" stroke="#185FA5" stroke-width="15" stroke-linecap="round"/>
+<path d="M140,78 L160,182 L182,118 L200,182" fill="none" stroke="#1a1a1a" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="200,182 214.9,156.7 197.3,152.7" fill="#1a1a1a"/>
+<polygon points="214.9,156.7 197.3,152.7 215.1,72.6 232.7,76.6" fill="#D8392B"/>
+<polygon points="217.5,145 199.9,141 202.5,129.2 220.1,133.2" fill="#F2B417"/>
+<path d="M215.1,72.6 L232.7,76.6" fill="none" stroke="#8E2318" stroke-width="3" stroke-linecap="round"/>
+<circle cx="140" cy="78" r="7" fill="#D8392B"/>
+<circle cx="182" cy="118" r="7" fill="#F2B417"/>
+<circle cx="160" cy="182" r="7" fill="#185FA5"/>
+<circle cx="125" cy="90" r="6" fill="#378ADD"/>
+<circle cx="125" cy="170" r="6" fill="#378ADD"/>
+</svg>
