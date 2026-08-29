@@ -150,32 +150,6 @@
             text-align: center;
         }
 
-
-        /* --- About Me: photo + biography --- */
-        .about-me {
-            display: flex;
-            align-items: flex-start;
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
-        .about-photo {
-            width: 32%;
-            max-width: 340px;
-            height: auto;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(15, 20, 25, 0.12);
-            display: block;
-        }
-        .about-text {
-            flex: 1;
-            min-width: 0;
-        }
-        .about-text p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
         main {
             max-width: 1200px;
             margin: 0 auto;
@@ -367,16 +341,6 @@
                 font-size: 2rem;
             }
 
-
-            .about-me {
-                flex-direction: column;
-            }
-            .about-photo {
-                width: 100%;
-                max-width: 420px;
-                margin: 0 auto;
-            }
-
             .portfolio-grid {
                 grid-template-columns: 1fr;
             }
@@ -440,10 +404,10 @@
     </header>
 
     <main>
-        <section>
+<section>
             <h2 class="section-title">About Me</h2>
             <div class="about-me">
-                <img src="images/seated in gold drapery.png" alt="Christopher Weems" class="about-photo">
+                <img src="images/about-me.jpg" alt="Christopher Weems" class="about-photo">
                 <div class="about-text">
                     <p>I’m a writer, editor, and communications professional who specializes in making complex ideas clear, accurate, and worth reading. Over more than 20 years, I’ve covered subjects ranging from engineering, defense, cybersecurity, and artificial intelligence to sustainability, finance, and public policy, working closely with researchers, executives, engineers, and other subject-matter experts to find the story inside highly technical work.</p>
                     <p>I develop research features, executive communications, institutional news, event scripts, and digital content for audiences ranging from employees and government sponsors to the general public. I bring a journalist’s curiosity, an editor’s skepticism, and a lifelong enthusiasm for learning new things to my work, particularly when the assignment begins with a subject I don’t yet understand.</p>
@@ -451,6 +415,10 @@
                 </div>
             </div>
         </section>
+
+
+
+
 
         <h2 class="section-title">Featured Work</h2>
         <div class="portfolio-grid" id="portfolio"></div>
@@ -495,7 +463,6 @@
             {
                 title: "Former GTRI Leader Jill Gostin Helps Engineers Navigate the AI 'Era'",
                 organization: "GTRI",
-                date: "August 2026",
                 category: "Profile",
                 description: "Former GTRI leader and 2026 IEEE President-Elect Jill Gostin returns to GTRI Headquarters as featured speaker at the IEEE \u201cAI Tools for Career Growth\u201d workshop, framing AI as a tool that strengthens rather than replaces engineering expertise.",
                 pdfUrl: "sample-01.pdf"
@@ -503,7 +470,6 @@
             {
                 title: "GTRI Interns Go From Classroom Theory to Real-World Impact",
                 organization: "GTRI",
-                date: "August 2026",
                 category: "Feature",
                 description: "A National Intern Day feature profiling GTRI student interns across the institute\u2014from live-sensor situational-awareness tools and AI-enabled maintenance systems to quantum computing and communications\u2014and what real responsibility taught them.",
                 pdfUrl: "sample-02.pdf"
@@ -511,7 +477,6 @@
             {
                 title: "Welcome New 'Hiring Our Heroes' Fellow Stephanie Geigel",
                 organization: "GTRI",
-                date: "June 2025",
                 category: "Profile",
                 description: "A welcome profile of Army veteran and all-source analyst Stephanie Geigel, who joined GTRI\u2019s CIO Department through the Hiring Our Heroes fellowship to work on cybersecurity, insider-threat deterrence, and the Reimagine IT initiative.",
                 pdfUrl: "sample-03.pdf"
@@ -519,7 +484,6 @@
             {
                 title: "Jill Gostin Elected 2026 IEEE President-Elect",
                 organization: "GTRI",
-                date: "November 2025",
                 category: "Profile",
                 description: "A news profile on longtime GTRI research leader Jill Gostin\u2019s election as IEEE President-Elect, tracing how leading mission-driven teams at GTRI prepared her to help guide one of the world\u2019s largest professional engineering organizations.",
                 pdfUrl: "sample-04.pdf"
@@ -527,7 +491,6 @@
             {
                 title: "GTRI Researchers at the Forefront of Human Systems Advocacy",
                 organization: "GTRI",
-                date: "April 2025",
                 category: "Defense",
                 description: "Reporting on GTRI\u2019s Human Centered Engineering Division at the 2025 NDIA Human Systems Conference, where researchers made the case for embedding Human Systems Integration earlier in DoD acquisition under new NDAA and DoDI 5000.95 mandates.",
                 pdfUrl: "sample-05.pdf"
@@ -535,7 +498,6 @@
             {
                 title: "Jeremy Flight: GTRI's Field Presence in Europe",
                 organization: "GTRI",
-                date: "January 2026",
                 category: "Profile",
                 description: "A profile of Jeremy Flight, GTRI\u2019s one-person field presence in Wiesbaden embedded with U.S. Army Europe and Africa\u2014a former infantry officer who translates between warfighters and GTRI\u2019s laboratories across an entire theater.",
                 pdfUrl: "sample-06.pdf"
@@ -543,7 +505,6 @@
             {
                 title: "NFL Season Is Sustainability Season",
                 organization: "High Performing Buildings",
-                date: "2016",
                 category: "Feature",
                 description: "An ASHRAE High Performing Buildings feature on the rise of LEED certification and sustainable design across NFL stadiums, drawing a line from modern retractable-roof cooling strategies back to the Roman Colosseum\u2019s velarium.",
                 pdfUrl: "sample-07.pdf"
@@ -551,10 +512,58 @@
             {
                 title: "IoT is Smart for Buildings",
                 organization: "High Performing Buildings",
-                date: "2016",
                 category: "Technology",
                 description: "An ASHRAE High Performing Buildings feature examining how the Internet of Things and building energy management systems are making commercial buildings \u201csmarter,\u201d and why the industry\u2019s adoption pace still lags the technology itself.",
                 pdfUrl: "sample-08.pdf"
+            },
+            {
+                title: "GTRI Will be Prominent Partner With New Space Research Institute, Says Executive Director Jud Ready",
+                organization: "GTRI",
+                category: "Profile",
+                description: "A news profile of W. Jud Ready\u2019s appointment as inaugural executive director of Georgia Tech\u2019s new Space Research Institute, with a Q&A on his priorities and GTRI\u2019s prominent role in the Institute\u2019s growing space research enterprise.",
+                pdfUrl: "sample-09.pdf"
+            },
+            {
+                title: "GTRI, Children\u2019s Healthcare of Atlanta and Emory Use Wearable Sensors to Address Healthcare Worker Burnout",
+                organization: "GTRI",
+                category: "Feature",
+                description: "How GTRI, Children\u2019s Healthcare of Atlanta, and Emory are using wearable sensors to study and help address burnout among healthcare workers.",
+                pdfUrl: "sample-10.pdf"
+            },
+            {
+                title: "Building Green Helps the Bottom Line",
+                organization: "ASHRAE Journal",
+                category: "Analysis",
+                description: "An ASHRAE Journal feature on the economics of sustainable building\u2014survey data on customers\u2019 willingness to pay for efficiency, tax incentives, and research suggesting green design need not carry a cost premium.",
+                pdfUrl: "sample-11.pdf"
+            },
+            {
+                title: "Expo Becoming Global Marketplace",
+                organization: "ASHRAE Journal",
+                category: "News",
+                description: "Reporting from the AHR Expo in Chicago on the show\u2019s growing international draw, as exhibitors and attendees from dozens of countries came to learn the North American HVAC&R market.",
+                pdfUrl: "sample-12.pdf"
+            },
+            {
+                title: "The Effects of Sept. 11 on Estate Planning",
+                organization: "Trusts & Estates",
+                category: "Analysis",
+                description: "A News and Trends analysis of how the September 11 attacks reshaped estate planning\u2014shifts in life insurance, guardianship, intestacy, and the rising cost of comprehensive planning.",
+                pdfUrl: "sample-13.pdf"
+            },
+            {
+                title: "Online: Oppression or Opportunity?",
+                organization: "Trusts & Estates",
+                category: "Feature",
+                description: "A technology committee report on how the Internet was reshaping wealth management\u2014client demand for online access, new digital competitors, and whether traditional advisors would adapt.",
+                pdfUrl: "sample-14.pdf"
+            },
+            {
+                title: "News and Trends: Building Internet-Based Practices",
+                organization: "Trusts & Estates",
+                category: "News",
+                description: "A News and Trends piece on wealth-management firms building Internet-based practices, drawing on a PricewaterhouseCoopers survey showing an online presence had become essential to growth.",
+                pdfUrl: "sample-15.pdf"
             }
         ];
 
@@ -586,7 +595,6 @@
                         <h3>${sample.title}</h3>
                         <div class="sample-meta">
                             <span class="meta-tag">${sample.organization}</span>
-                            <span class="meta-tag">${sample.date}</span>
                             <span class="meta-tag highlight">${sample.category}</span>
                         </div>
                         <p class="sample-description">${sample.description}</p>
