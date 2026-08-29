@@ -150,6 +150,35 @@
             text-align: center;
         }
 
+        .about-me {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-photo {
+            flex: 0 0 300px;
+            width: 300px;
+            max-width: 100%;
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 24px rgba(15, 20, 25, 0.12);
+            display: block;
+        }
+
+        .about-text {
+            flex: 1 1 0;
+            min-width: 0;
+        }
+
+        .about-text p + p {
+            margin-top: 1rem;
+        }
+
         main {
             max-width: 1200px;
             margin: 0 auto;
@@ -383,6 +412,18 @@
 
             .at-work-img {
                 height: 260px;
+            }
+
+            .about-me {
+                flex-direction: column;
+                gap: 1.25rem;
+            }
+
+            .about-photo {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
             }
         }
     </style>
