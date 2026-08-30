@@ -1,655 +1,556 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christopher Weems Writing Portfolio</title>
+    <title>Christopher Weems | Writer &amp; Editor — Portfolio</title>
+    <meta name="description" content="Christopher Weems is an Atlanta-based writer, editor, and communications strategist with 20+ years across journalism, B2B publishing, and research communications. Selected features, profiles, and analysis.">
+    <link rel="canonical" href="https://cweems4.github.io/cweems/">
+    <meta name="theme-color" content="#003d99">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Christopher Weems — Writer, Editor, Communications Strategist">
+    <meta property="og:description" content="Selected work from 20+ years in journalism, B2B publishing, and research communications.">
+    <meta property="og:url" content="https://cweems4.github.io/cweems/">
+    <meta property="og:image" content="https://cweems4.github.io/cweems/headshot.jpg">
+    <meta name="twitter:card" content="summary">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-blue: #003d99;
-            --bright-blue: #0066cc;
-            --accent-yellow: #ffc107;
-            --accent-red: #d32f2f;
-            --dark-bg: #0f1419;
-            --light-bg: #ffffff;
-            --text-dark: #1a1a1a;
-            --text-light: #555;
-            --border: #e0e0e0;
-            --spacing: 1rem;
+            --ink: #161a1e;
+            --paper: #ffffff;
+            --press-blue: #003d99;
+            --signal-red: #c9312b;
+            --brand-yellow: #ffc107;
+            --muted: #575e66;
+            --rule: #e4e2dd;
+            --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+            --sans: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --max: 1100px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: var(--light-bg);
-            color: var(--text-dark);
-            line-height: 1.6;
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--paper);
         }
 
-        header {
-            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--bright-blue) 100%);
-            color: white;
-            padding: 4rem var(--spacing);
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--accent-yellow) 0%, transparent 70%);
-            opacity: 0.1;
-            pointer-events: none;
-        }
-
-        .header-content {
-            max-width: 1200px;
+        .wrap {
+            max-width: var(--max);
             margin: 0 auto;
-            position: relative;
-            z-index: 1;
+            padding-left: 1.25rem;
+            padding-right: 1.25rem;
         }
+
+        /* --- Tricolor rule: nod to the CW monogram palette --- */
+        .rule-tri { display: flex; width: 100%; height: 5px; }
+        .rule-tri span:nth-child(1) { flex: 0 0 56%; background: var(--press-blue); }
+        .rule-tri span:nth-child(2) { flex: 0 0 28%; background: var(--brand-yellow); }
+        .rule-tri span:nth-child(3) { flex: 1; background: var(--signal-red); }
+        .rule-mast { width: 130px; height: 4px; margin: 1.1rem 0 1.4rem; }
+        .rule-photo { height: 4px; }
+
+        /* --- Skip link --- */
+        .skip {
+            position: absolute;
+            left: -9999px;
+            background: var(--paper);
+            color: var(--press-blue);
+            padding: 0.6rem 1rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .skip:focus { left: 0.5rem; top: 0.5rem; }
+
+        /* --- Masthead --- */
+        header { border-bottom: 1px solid var(--rule); }
+
+        .masthead-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+            padding-top: 3.5rem;
+            padding-bottom: 3rem;
+        }
+
+        .folio {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.9rem;
+        }
+        .folio .sep { color: var(--signal-red); padding: 0 0.35rem; }
 
         h1 {
-            font-size: 2.8rem;
+            font-family: var(--serif);
+            font-size: clamp(2.75rem, 6vw, 4rem);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -0.015em;
+        }
+
+        .dek {
+            font-family: var(--serif);
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: var(--ink);
+            max-width: 34em;
+            margin-bottom: 1.8rem;
+        }
+
+        .actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+        .btn-solid,
+        .btn-ghost {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 3px;
+            font-size: 0.95rem;
             font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+        }
+        .btn-solid {
+            background: var(--brand-yellow);
+            color: var(--press-blue);
+            border: 1px solid transparent;
+        }
+        .btn-solid:hover { background: #f0b400; }
+        .btn-ghost {
+            border: 1.5px solid var(--press-blue);
+            color: var(--press-blue);
+        }
+        .btn-ghost:hover { background: rgba(0, 61, 153, 0.06); }
+
+        .portrait-wrap { width: 230px; flex-shrink: 0; }
+        .portrait {
+            display: block;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 3px 3px 0 0;
+        }
+
+        /* --- Work sections --- */
+        main { padding-top: 3.25rem; padding-bottom: 1rem; }
+
+        .pdf-note {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 2.75rem;
+        }
+
+        .pub-group { margin-bottom: 4.25rem; }
+
+        .kicker {
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--signal-red);
+            margin-bottom: 0.35rem;
+        }
+
+        .pub-group h2,
+        .about h2 {
+            font-family: var(--serif);
+            font-size: 1.9rem;
+            font-weight: 500;
+            line-height: 1.2;
             margin-bottom: 0.5rem;
         }
 
-        .tagline {
-            font-size: 1.1rem;
-            opacity: 0.95;
-            max-width: 600px;
+        .group-intro {
+            color: var(--muted);
+            max-width: 62ch;
             margin-bottom: 2rem;
         }
 
-        .header-actions {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+        .clip-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
         }
 
-        .btn-resume {
-            background-color: var(--accent-yellow);
-            color: var(--primary-blue);
-            padding: 0.9rem 1.8rem;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
+        .clip {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
+            padding: 1.5rem 1.5rem 1.35rem;
+            transition: border-color 0.2s ease;
+        }
+        .clip:hover { border-color: #c6c2b9; }
+
+        .clip-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .tag {
+            font-size: 0.72rem;
             font-weight: 600;
-            cursor: pointer;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--press-blue);
+            background: rgba(0, 61, 153, 0.07);
+            padding: 0.28rem 0.6rem;
+            border-radius: 2px;
+        }
+        .tag.pub {
+            color: #6b4e00;
+            background: rgba(255, 193, 7, 0.18);
+        }
+
+        .clip-hed {
+            font-family: var(--serif);
+            font-size: 1.28rem;
+            font-weight: 500;
+            line-height: 1.3;
+            margin: 0.85rem 0 0.55rem;
+        }
+        .clip-hed a {
+            color: var(--ink);
             text-decoration: none;
-            display: inline-block;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .clip-hed a:hover {
+            color: var(--press-blue);
+            text-decoration: underline;
+            text-decoration-color: var(--brand-yellow);
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
         }
 
-        .btn-resume:hover {
-            background-color: #ffb300;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        /* --- Header identity: portrait anchor beside name --- */
-        .header-identity {
-            display: flex;
-            align-items: center;
-            gap: 1.9rem;
-        }
-
-        .avatar {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 3px solid var(--accent-yellow);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
-        }
-
-        .header-text {
+        .clip-dek {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.1rem;
             flex: 1;
-            min-width: 0;
         }
 
-        /* --- "At work" closing editorial band --- */
-        .at-work {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 1rem var(--spacing) 4rem;
+        .clip-action a {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--press-blue);
+            text-decoration: none;
         }
+        .clip-action a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-        .at-work-figure {
-            max-width: 720px;
-            margin: 0 auto;
+        /* --- Archive rows (earlier work) --- */
+        .clip-list { border-bottom: 1px solid var(--rule); }
+        .clip-row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: start;
+            padding: 1.4rem 0;
+            border-top: 1px solid var(--rule);
         }
+        .clip-row .clip-hed { margin: 0.4rem 0 0.45rem; font-size: 1.2rem; }
+        .clip-row .clip-dek { margin-bottom: 0; }
+        .clip-row .clip-action { padding-top: 0.5rem; white-space: nowrap; }
 
-        .at-work-img {
+        /* --- Photo band --- */
+        .photo-band { margin: 0 auto 4.25rem; max-width: 780px; }
+        .photo-band img {
+            display: block;
             width: 100%;
-            height: 380px;
+            height: 400px;
             object-fit: cover;
             object-position: center 22%;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(15, 20, 25, 0.12);
-            display: block;
+            border: 1px solid var(--rule);
+            border-radius: 3px;
         }
-
-        .at-work-caption {
-            margin-top: 0.85rem;
-            font-size: 0.9rem;
+        .photo-band figcaption {
+            margin-top: 0.7rem;
+            font-family: var(--serif);
             font-style: italic;
-            color: var(--text-light);
+            font-size: 0.95rem;
+            color: var(--muted);
             text-align: center;
         }
 
-        .about-me {
-            display: flex;
-            align-items: flex-start;
-            gap: 2rem;
-            margin-bottom: 3rem;
+        /* --- About --- */
+        .about {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2.75rem;
+            align-items: start;
+            margin-bottom: 4.5rem;
         }
-
+        .about-photo-wrap { width: 100%; }
         .about-photo {
-            flex: 0 0 300px;
-            width: 300px;
-            max-width: 100%;
+            display: block;
+            width: 100%;
             aspect-ratio: 3 / 4;
             object-fit: cover;
             object-position: center 20%;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            box-shadow: 0 8px 24px rgba(15, 20, 25, 0.12);
-            display: block;
+            border-radius: 3px 3px 0 0;
         }
+        .about-text p + p { margin-top: 1rem; }
+        .about-text h2 { margin-bottom: 1rem; }
 
-        .about-text {
-            flex: 1 1 0;
-            min-width: 0;
-        }
-
-        .about-text p + p {
-            margin-top: 1rem;
-        }
-
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 4rem var(--spacing);
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            color: var(--primary-blue);
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-yellow), var(--accent-red));
-            border-radius: 2px;
-        }
-
-        .portfolio-grid {
+        /* --- Footer --- */
+        footer { background: var(--ink); color: #e9e9e9; }
+        .footer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 2rem;
-            margin-bottom: 4rem;
+            padding-top: 3rem;
+            padding-bottom: 2rem;
         }
-
-        .sample-card {
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            background: var(--light-bg);
-            transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
-            border-left: 4px solid transparent;
+        .footer-grid h2 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--brand-yellow);
+            margin-bottom: 0.9rem;
         }
-
-        .sample-card:hover {
-            box-shadow: 0 8px 24px rgba(0, 102, 204, 0.15);
-            transform: translateY(-4px);
-            border-left-color: var(--bright-blue);
-        }
-
-        .pdf-preview {
-            width: 100%;
-            height: 240px;
-            background: linear-gradient(135deg, rgba(0, 61, 153, 0.08), rgba(255, 193, 7, 0.08));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-bottom: 2px solid var(--border);
-            position: relative;
-        }
-
-        .pdf-icon {
-            font-size: 3rem;
-            opacity: 0.4;
-        }
-
-        .sample-content {
-            padding: 1.8rem;
-        }
-
-        .sample-content h3 {
-            font-size: 1.2rem;
-            margin-bottom: 0.8rem;
-            color: var(--primary-blue);
-            font-weight: 600;
-        }
-
-        .sample-meta {
-            display: flex;
-            gap: 0.8rem;
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .meta-tag {
-            background-color: #f5f5f5;
-            padding: 0.3rem 0.8rem;
-            border-radius: 12px;
-        }
-
-        .meta-tag.highlight {
-            background-color: rgba(255, 193, 7, 0.2);
-            color: var(--primary-blue);
-            font-weight: 500;
-        }
-
-        .sample-description {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-        }
-
-        .sample-actions {
-            display: flex;
-            gap: 0.8rem;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 0.7rem 1rem;
-            border: 2px solid var(--bright-blue);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            cursor: pointer;
-            text-decoration: none;
+        .footer-grid p { font-size: 0.95rem; line-height: 1.9; opacity: 0.92; }
+        .footer-grid a { color: var(--brand-yellow); text-decoration: none; }
+        .footer-grid a:hover { text-decoration: underline; text-underline-offset: 3px; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.18);
+            padding-top: 1.6rem;
+            padding-bottom: 2.2rem;
             text-align: center;
-            transition: all 0.3s ease;
-            font-weight: 600;
-        }
-
-        .btn-primary {
-            background-color: var(--bright-blue);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--primary-blue);
-            box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
-        }
-
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--bright-blue);
-        }
-
-        .btn-secondary:hover {
-            background-color: rgba(0, 102, 204, 0.1);
-        }
-
-        footer {
-            background-color: var(--dark-bg);
-            color: white;
-            padding: 3rem var(--spacing);
-            margin-top: 4rem;
-        }
-
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-section h4 {
-            font-size: 1.1rem;
-            margin-bottom: 1rem;
-            color: var(--accent-yellow);
-        }
-
-        .footer-section p {
-            font-size: 0.95rem;
-            line-height: 1.8;
-            opacity: 0.9;
-        }
-
-        .footer-section a {
-            color: var(--accent-yellow);
-            text-decoration: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .footer-section a:hover {
+            font-size: 0.88rem;
             opacity: 0.8;
         }
 
-        .footer-divider {
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            padding-top: 2rem;
-            text-align: center;
-            opacity: 0.8;
-            font-size: 0.9rem;
+        /* --- Quality floor --- */
+        a:focus-visible,
+        .btn-solid:focus-visible,
+        .btn-ghost:focus-visible {
+            outline: 3px solid var(--press-blue);
+            outline-offset: 2px;
+        }
+        footer a:focus-visible { outline-color: var(--brand-yellow); }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; animation: none !important; }
         }
 
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .portfolio-grid {
+        @media (max-width: 880px) {
+            .masthead-grid {
                 grid-template-columns: 1fr;
+                gap: 2rem;
+                padding-top: 2.5rem;
+                padding-bottom: 2.5rem;
             }
+            .portrait-wrap { width: 190px; }
+        }
 
-            header {
-                padding: 2.5rem var(--spacing);
-            }
-
-            main {
-                padding: 2rem var(--spacing);
-            }
-
-            .header-actions {
-                flex-direction: column;
-            }
-
-            .btn-resume {
-                width: 100%;
-            }
-
-            .header-identity {
-                flex-direction: column;
-                text-align: center;
-                gap: 1.25rem;
-            }
-
-            .tagline {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .header-actions {
-                justify-content: center;
-            }
-
-            .avatar {
-                width: 116px;
-                height: 116px;
-            }
-
-            .at-work-img {
-                height: 260px;
-            }
-
-            .about-me {
-                flex-direction: column;
-                gap: 1.25rem;
-            }
-
-            .about-photo {
-                flex: 0 0 auto;
-                width: 100%;
-                max-width: 320px;
-                margin: 0 auto;
-            }
+        @media (max-width: 680px) {
+            .dek { font-size: 1.12rem; }
+            .clip-grid { grid-template-columns: 1fr; }
+            .clip-row { grid-template-columns: 1fr; gap: 0.25rem; }
+            .clip-row .clip-action { padding-top: 0.35rem; }
+            .photo-band img { height: 260px; }
+            .about { grid-template-columns: 1fr; gap: 1.5rem; }
+            .about-photo-wrap { max-width: 320px; }
+            .actions { flex-direction: column; }
+            .btn-solid, .btn-ghost { text-align: center; }
         }
     </style>
 </head>
 <body>
+    <a class="skip" href="#work">Skip to selected work</a>
+    <div class="rule-tri" aria-hidden="true"><span></span><span></span><span></span></div>
+
     <header>
-        <div class="header-content">
-            <div class="header-identity">
-                <img src="headshot.jpg" alt="Christopher Weems" class="avatar">
-                <div class="header-text">
-                    <h1>Christopher Weems Writing Portfolio</h1>
-                    <p class="tagline">Just a sample of some of the work published over my career in journalism, B2B publishing, and PR/Communications.</p>
-                    <div class="header-actions">
-                        <a href="resume.pdf" class="btn-resume" target="_blank" rel="noopener" onclick="return openPdf('resume.pdf')">📄 View Resume</a>
-                    </div>
+        <div class="wrap masthead-grid">
+            <div>
+                <p class="folio">Writer<span class="sep">&middot;</span>Editor<span class="sep">&middot;</span>Communications Strategist</p>
+                <h1>Christopher Weems</h1>
+                <div class="rule-tri rule-mast" aria-hidden="true"><span></span><span></span><span></span></div>
+                <p class="dek">Selected work from twenty-plus years in journalism, B2B publishing, and research communications &mdash; finding the story inside complex, technical work.</p>
+                <div class="actions">
+                    <a class="btn-solid" href="resume.pdf" target="_blank" rel="noopener">View resume (PDF)</a>
+                    <a class="btn-ghost" href="mailto:cweems4@gmail.com?subject=Portfolio%20inquiry">Email me</a>
                 </div>
+            </div>
+            <div class="portrait-wrap">
+                <img class="portrait" src="headshot.jpg" alt="Portrait of Christopher Weems">
+                <div class="rule-tri rule-photo" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
         </div>
     </header>
 
-    <main>
-<section>
-            <h2 class="section-title">About Me</h2>
-            <div class="about-me">
-                <img src="images/about-me.jpg" alt="Christopher Weems" class="about-photo">
-                <div class="about-text">
-                    <p>I’m a writer, editor, and communications professional who specializes in making complex ideas clear, accurate, and worth reading. Over more than 20 years, I’ve covered subjects ranging from engineering, defense, cybersecurity, and artificial intelligence to sustainability, finance, and public policy, working closely with researchers, executives, engineers, and other subject-matter experts to find the story inside highly technical work.</p>
-                    <p>I develop research features, executive communications, institutional news, event scripts, and digital content for audiences ranging from employees and government sponsors to the general public. I bring a journalist’s curiosity, an editor’s skepticism, and a lifelong enthusiasm for learning new things to my work, particularly when the assignment begins with a subject I don’t yet understand.</p>
-                    <p>I’m also deeply interested in how emerging tools, especially AI, can make experienced communicators more capable without surrendering the human judgment, accuracy, and voice that make good communication matter.</p>
-                </div>
+    <main id="work" class="wrap">
+        <p class="pdf-note">Every sample below opens as a PDF clip in a new tab.</p>
+
+        <section class="pub-group" aria-labelledby="g-gtri">
+            <p class="kicker">Georgia Tech Research Institute</p>
+            <h2 id="g-gtri">Defense, AI, and the people behind the research</h2>
+            <p class="group-intro">Research features, profiles, and institutional news for GTRI &mdash; from wearable sensors and space research to a one-person field office in Germany.</p>
+            <div class="clip-grid">
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Feature</span></p>
+                    <h3 class="clip-hed"><a href="sample-10.pdf" target="_blank" rel="noopener">GTRI, Children&rsquo;s Healthcare of Atlanta and Emory Use Wearable Sensors to Address Healthcare Worker Burnout</a></h3>
+                    <p class="clip-dek">How three Atlanta institutions are using wearable sensors to study &mdash; and help address &mdash; burnout among healthcare workers.</p>
+                    <p class="clip-action"><a href="sample-10.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Profile</span></p>
+                    <h3 class="clip-hed"><a href="sample-06.pdf" target="_blank" rel="noopener">Jeremy Flight: GTRI&rsquo;s Field Presence in Europe</a></h3>
+                    <p class="clip-dek">A profile of GTRI&rsquo;s one-person field presence in Wiesbaden &mdash; a former infantry officer translating between warfighters and GTRI&rsquo;s laboratories across the U.S. Army Europe and Africa theater.</p>
+                    <p class="clip-action"><a href="sample-06.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Defense</span></p>
+                    <h3 class="clip-hed"><a href="sample-05.pdf" target="_blank" rel="noopener">GTRI Researchers at the Forefront of Human Systems Advocacy</a></h3>
+                    <p class="clip-dek">Reporting from the 2025 NDIA Human Systems Conference, where GTRI researchers made the case for embedding Human Systems Integration earlier in DoD acquisition under new NDAA and DoDI 5000.95 mandates.</p>
+                    <p class="clip-action"><a href="sample-05.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Profile</span></p>
+                    <h3 class="clip-hed"><a href="sample-04.pdf" target="_blank" rel="noopener">Jill Gostin Elected 2026 IEEE President-Elect</a></h3>
+                    <p class="clip-dek">A news profile on longtime GTRI research leader Jill Gostin&rsquo;s election as IEEE President-Elect &mdash; and how leading mission-driven teams prepared her to help guide one of the world&rsquo;s largest engineering organizations.</p>
+                    <p class="clip-action"><a href="sample-04.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Profile</span></p>
+                    <h3 class="clip-hed"><a href="sample-01.pdf" target="_blank" rel="noopener">Former GTRI Leader Jill Gostin Helps Engineers Navigate the AI &lsquo;Era&rsquo;</a></h3>
+                    <p class="clip-dek">Gostin returns to GTRI headquarters as featured speaker at an IEEE career workshop, framing AI as a tool that strengthens engineering expertise rather than replacing it.</p>
+                    <p class="clip-action"><a href="sample-01.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Profile</span></p>
+                    <h3 class="clip-hed"><a href="sample-09.pdf" target="_blank" rel="noopener">GTRI Will be Prominent Partner With New Space Research Institute, Says Executive Director Jud Ready</a></h3>
+                    <p class="clip-dek">A Q&amp;A-driven profile of W. Jud Ready&rsquo;s appointment as inaugural executive director of Georgia Tech&rsquo;s Space Research Institute, and GTRI&rsquo;s role in its growing space research enterprise.</p>
+                    <p class="clip-action"><a href="sample-09.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Feature</span></p>
+                    <h3 class="clip-hed"><a href="sample-02.pdf" target="_blank" rel="noopener">GTRI Interns Go From Classroom Theory to Real-World Impact</a></h3>
+                    <p class="clip-dek">A National Intern Day feature profiling GTRI student interns &mdash; from live-sensor situational awareness and AI-enabled maintenance to quantum computing &mdash; and what real responsibility taught them.</p>
+                    <p class="clip-action"><a href="sample-02.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag">Profile</span></p>
+                    <h3 class="clip-hed"><a href="sample-03.pdf" target="_blank" rel="noopener">Welcome New &lsquo;Hiring Our Heroes&rsquo; Fellow Stephanie Geigel</a></h3>
+                    <p class="clip-dek">A welcome profile of Army veteran and all-source analyst Stephanie Geigel, who joined GTRI&rsquo;s CIO Department through the Hiring Our Heroes fellowship to work on cybersecurity and insider-threat deterrence.</p>
+                    <p class="clip-action"><a href="sample-03.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
             </div>
         </section>
 
+        <section class="photo-band">
+            <figure>
+                <img src="at-work.jpg" alt="Christopher Weems conducting an interview">
+                <figcaption>On assignment &mdash; conducting an interview.</figcaption>
+            </figure>
+        </section>
 
+        <section class="pub-group" aria-labelledby="g-ashrae">
+            <p class="kicker">ASHRAE Publications</p>
+            <h2 id="g-ashrae">The business of smarter, greener buildings</h2>
+            <p class="group-intro">Trade features for <em>ASHRAE Journal</em> and <em>High Performing Buildings</em> on sustainable design, smart-building technology, and the economics of building green.</p>
+            <div class="clip-grid">
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag pub">High Performing Buildings</span> <span class="tag">Feature</span></p>
+                    <h3 class="clip-hed"><a href="sample-07.pdf" target="_blank" rel="noopener">NFL Season Is Sustainability Season</a></h3>
+                    <p class="clip-dek">The rise of LEED certification and sustainable design across NFL stadiums, drawing a line from modern retractable-roof cooling strategies back to the Roman Colosseum&rsquo;s velarium.</p>
+                    <p class="clip-action"><a href="sample-07.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag pub">High Performing Buildings</span> <span class="tag">Technology</span></p>
+                    <h3 class="clip-hed"><a href="sample-08.pdf" target="_blank" rel="noopener">IoT is Smart for Buildings</a></h3>
+                    <p class="clip-dek">How the Internet of Things and building energy management systems are making commercial buildings smarter &mdash; and why the industry&rsquo;s adoption pace still lags the technology itself.</p>
+                    <p class="clip-action"><a href="sample-08.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag pub">ASHRAE Journal</span> <span class="tag">Analysis</span></p>
+                    <h3 class="clip-hed"><a href="sample-11.pdf" target="_blank" rel="noopener">Building Green Helps the Bottom Line</a></h3>
+                    <p class="clip-dek">The economics of sustainable building: survey data on willingness to pay for efficiency, tax incentives, and research suggesting green design need not carry a cost premium.</p>
+                    <p class="clip-action"><a href="sample-11.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip">
+                    <p class="clip-meta"><span class="tag pub">ASHRAE Journal</span> <span class="tag">News</span></p>
+                    <h3 class="clip-hed"><a href="sample-12.pdf" target="_blank" rel="noopener">Expo Becoming Global Marketplace</a></h3>
+                    <p class="clip-dek">Reporting from the AHR Expo in Chicago on the show&rsquo;s growing international draw, as exhibitors and attendees from dozens of countries came to learn the North American HVAC&amp;R market.</p>
+                    <p class="clip-action"><a href="sample-12.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+            </div>
+        </section>
 
+        <section class="pub-group" aria-labelledby="g-te">
+            <p class="kicker">Trusts &amp; Estates &middot; From the Archive</p>
+            <h2 id="g-te">Wealth management meets the Internet era</h2>
+            <p class="group-intro">Early-career business-press reporting for <em>Trusts &amp; Estates</em> &mdash; covering an industry mid-transformation, online and after Sept. 11.</p>
+            <div class="clip-list">
+                <article class="clip-row">
+                    <div>
+                        <p class="clip-meta"><span class="tag">Analysis</span></p>
+                        <h3 class="clip-hed"><a href="sample-13.pdf" target="_blank" rel="noopener">The Effects of Sept. 11 on Estate Planning</a></h3>
+                        <p class="clip-dek">How the September 11 attacks reshaped estate planning &mdash; shifts in life insurance, guardianship, intestacy, and the rising cost of comprehensive planning.</p>
+                    </div>
+                    <p class="clip-action"><a href="sample-13.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip-row">
+                    <div>
+                        <p class="clip-meta"><span class="tag">Feature</span></p>
+                        <h3 class="clip-hed"><a href="sample-14.pdf" target="_blank" rel="noopener">Online: Oppression or Opportunity?</a></h3>
+                        <p class="clip-dek">A technology committee report on how the Internet was reshaping wealth management &mdash; client demand for online access, new digital competitors, and whether traditional advisors would adapt.</p>
+                    </div>
+                    <p class="clip-action"><a href="sample-14.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+                <article class="clip-row">
+                    <div>
+                        <p class="clip-meta"><span class="tag">News</span></p>
+                        <h3 class="clip-hed"><a href="sample-15.pdf" target="_blank" rel="noopener">News and Trends: Building Internet-Based Practices</a></h3>
+                        <p class="clip-dek">Wealth-management firms building Internet-based practices, and PricewaterhouseCoopers survey data showing an online presence had become essential to growth.</p>
+                    </div>
+                    <p class="clip-action"><a href="sample-15.pdf" target="_blank" rel="noopener">Read the clip <span aria-hidden="true">&rarr;</span></a></p>
+                </article>
+            </div>
+        </section>
 
-
-        <h2 class="section-title">Featured Work</h2>
-        <div class="portfolio-grid" id="portfolio"></div>
+        <section class="about" aria-labelledby="about-hed">
+            <div class="about-photo-wrap">
+                <img class="about-photo" src="images/about-me.jpg" alt="Christopher Weems">
+                <div class="rule-tri rule-photo" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <div class="about-text">
+                <h2 id="about-hed">About me</h2>
+                <p>I&rsquo;m a writer, editor, and communications professional who specializes in making complex ideas clear, accurate, and worth reading. Over more than 20 years, I&rsquo;ve covered subjects ranging from engineering, defense, cybersecurity, and artificial intelligence to sustainability, finance, and public policy, working closely with researchers, executives, engineers, and other subject-matter experts to find the story inside highly technical work.</p>
+                <p>I develop research features, executive communications, institutional news, event scripts, and digital content for audiences ranging from employees and government sponsors to the general public. I bring a journalist&rsquo;s curiosity, an editor&rsquo;s skepticism, and a lifelong enthusiasm for learning new things to my work, particularly when the assignment begins with a subject I don&rsquo;t yet understand.</p>
+                <p>I&rsquo;m also deeply interested in how emerging tools, especially AI, can make experienced communicators more capable without surrendering the human judgment, accuracy, and voice that make good communication matter.</p>
+            </div>
+        </section>
     </main>
 
-    <section class="at-work">
-        <figure class="at-work-figure">
-            <img src="at-work.jpg" alt="Christopher Weems conducting an interview" class="at-work-img">
-            <figcaption class="at-work-caption">Interviewing a researcher for a story.</figcaption>
-        </figure>
-    </section>
-
     <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>Contact</h4>
-                <p>Email: <a href="mailto:cweems4@gmail.com?Subject=Inquiry from your writing portfolio">cweems4@gmail.com</a></p>
-                <p>Phone: (678) 969-4069</p>
-                <p>Location: Atlanta, Georgia, USA</p>
+        <div class="rule-tri" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="wrap footer-grid">
+            <div>
+                <h2>Contact</h2>
+                <p>Email: <a href="mailto:cweems4@gmail.com?subject=Portfolio%20inquiry">cweems4@gmail.com</a></p>
+                <p>Atlanta, Georgia, USA</p>
             </div>
-            <div class="footer-section">
-                <h4>Connect</h4>
-                <p><a href="https://www.linkedin.com/in/christopher-weems-writer-editor/">LinkedIn</a></p>
-                <p><a href="https://X.com/cweems404">X/Twitter</a></p>
-                
+            <div>
+                <h2>Connect</h2>
+                <p><a href="https://www.linkedin.com/in/christopher-weems-writer-editor/" target="_blank" rel="noopener">LinkedIn</a></p>
+                <p><a href="https://x.com/cweems404" target="_blank" rel="noopener">X/Twitter</a></p>
             </div>
-            <div class="footer-section">
-                <h4>Expertise</h4>
-                <p>Journalism</p>
-                <p>Communications strategy</p>
-                <p>Research and analysis</p>
+            <div>
+                <h2>Expertise</h2>
+                <p>Research features &amp; profiles</p>
+                <p>Executive communications</p>
+                <p>Event scripting</p>
+                <p>Editorial &amp; social strategy</p>
             </div>
         </div>
-        <div class="footer-divider">
-            <p>© 2026. All rights reserved.</p>
+        <div class="wrap footer-bottom">
+            <p>&copy; 2026 Christopher Weems. All rights reserved.</p>
         </div>
     </footer>
-
-    <script>
-        // CUSTOMIZE THIS ARRAY WITH YOUR OWN TITLES AND DESCRIPTIONS
-        const samples = [
-            {
-                title: "Former GTRI Leader Jill Gostin Helps Engineers Navigate the AI 'Era'",
-                organization: "GTRI",
-                category: "Profile",
-                description: "Former GTRI leader and 2026 IEEE President-Elect Jill Gostin returns to GTRI Headquarters as featured speaker at the IEEE \u201cAI Tools for Career Growth\u201d workshop, framing AI as a tool that strengthens rather than replaces engineering expertise.",
-                pdfUrl: "sample-01.pdf"
-            },
-            {
-                title: "GTRI Interns Go From Classroom Theory to Real-World Impact",
-                organization: "GTRI",
-                category: "Feature",
-                description: "A National Intern Day feature profiling GTRI student interns across the institute\u2014from live-sensor situational-awareness tools and AI-enabled maintenance systems to quantum computing and communications\u2014and what real responsibility taught them.",
-                pdfUrl: "sample-02.pdf"
-            },
-            {
-                title: "Welcome New 'Hiring Our Heroes' Fellow Stephanie Geigel",
-                organization: "GTRI",
-                category: "Profile",
-                description: "A welcome profile of Army veteran and all-source analyst Stephanie Geigel, who joined GTRI\u2019s CIO Department through the Hiring Our Heroes fellowship to work on cybersecurity, insider-threat deterrence, and the Reimagine IT initiative.",
-                pdfUrl: "sample-03.pdf"
-            },
-            {
-                title: "Jill Gostin Elected 2026 IEEE President-Elect",
-                organization: "GTRI",
-                category: "Profile",
-                description: "A news profile on longtime GTRI research leader Jill Gostin\u2019s election as IEEE President-Elect, tracing how leading mission-driven teams at GTRI prepared her to help guide one of the world\u2019s largest professional engineering organizations.",
-                pdfUrl: "sample-04.pdf"
-            },
-            {
-                title: "GTRI Researchers at the Forefront of Human Systems Advocacy",
-                organization: "GTRI",
-                category: "Defense",
-                description: "Reporting on GTRI\u2019s Human Centered Engineering Division at the 2025 NDIA Human Systems Conference, where researchers made the case for embedding Human Systems Integration earlier in DoD acquisition under new NDAA and DoDI 5000.95 mandates.",
-                pdfUrl: "sample-05.pdf"
-            },
-            {
-                title: "Jeremy Flight: GTRI's Field Presence in Europe",
-                organization: "GTRI",
-                category: "Profile",
-                description: "A profile of Jeremy Flight, GTRI\u2019s one-person field presence in Wiesbaden embedded with U.S. Army Europe and Africa\u2014a former infantry officer who translates between warfighters and GTRI\u2019s laboratories across an entire theater.",
-                pdfUrl: "sample-06.pdf"
-            },
-            {
-                title: "NFL Season Is Sustainability Season",
-                organization: "High Performing Buildings",
-                category: "Feature",
-                description: "An ASHRAE High Performing Buildings feature on the rise of LEED certification and sustainable design across NFL stadiums, drawing a line from modern retractable-roof cooling strategies back to the Roman Colosseum\u2019s velarium.",
-                pdfUrl: "sample-07.pdf"
-            },
-            {
-                title: "IoT is Smart for Buildings",
-                organization: "High Performing Buildings",
-                category: "Technology",
-                description: "An ASHRAE High Performing Buildings feature examining how the Internet of Things and building energy management systems are making commercial buildings \u201csmarter,\u201d and why the industry\u2019s adoption pace still lags the technology itself.",
-                pdfUrl: "sample-08.pdf"
-            },
-            {
-                title: "GTRI Will be Prominent Partner With New Space Research Institute, Says Executive Director Jud Ready",
-                organization: "GTRI",
-                category: "Profile",
-                description: "A news profile of W. Jud Ready\u2019s appointment as inaugural executive director of Georgia Tech\u2019s new Space Research Institute, with a Q&A on his priorities and GTRI\u2019s prominent role in the Institute\u2019s growing space research enterprise.",
-                pdfUrl: "sample-09.pdf"
-            },
-            {
-                title: "GTRI, Children\u2019s Healthcare of Atlanta and Emory Use Wearable Sensors to Address Healthcare Worker Burnout",
-                organization: "GTRI",
-                category: "Feature",
-                description: "How GTRI, Children\u2019s Healthcare of Atlanta, and Emory are using wearable sensors to study and help address burnout among healthcare workers.",
-                pdfUrl: "sample-10.pdf"
-            },
-            {
-                title: "Building Green Helps the Bottom Line",
-                organization: "ASHRAE Journal",
-                category: "Analysis",
-                description: "An ASHRAE Journal feature on the economics of sustainable building\u2014survey data on customers\u2019 willingness to pay for efficiency, tax incentives, and research suggesting green design need not carry a cost premium.",
-                pdfUrl: "sample-11.pdf"
-            },
-            {
-                title: "Expo Becoming Global Marketplace",
-                organization: "ASHRAE Journal",
-                category: "News",
-                description: "Reporting from the AHR Expo in Chicago on the show\u2019s growing international draw, as exhibitors and attendees from dozens of countries came to learn the North American HVAC&R market.",
-                pdfUrl: "sample-12.pdf"
-            },
-            {
-                title: "The Effects of Sept. 11 on Estate Planning",
-                organization: "Trusts & Estates",
-                category: "Analysis",
-                description: "A News and Trends analysis of how the September 11 attacks reshaped estate planning\u2014shifts in life insurance, guardianship, intestacy, and the rising cost of comprehensive planning.",
-                pdfUrl: "sample-13.pdf"
-            },
-            {
-                title: "Online: Oppression or Opportunity?",
-                organization: "Trusts & Estates",
-                category: "Feature",
-                description: "A technology committee report on how the Internet was reshaping wealth management\u2014client demand for online access, new digital competitors, and whether traditional advisors would adapt.",
-                pdfUrl: "sample-14.pdf"
-            },
-            {
-                title: "News and Trends: Building Internet-Based Practices",
-                organization: "Trusts & Estates",
-                category: "News",
-                description: "A News and Trends piece on wealth-management firms building Internet-based practices, drawing on a PricewaterhouseCoopers survey showing an online presence had become essential to growth.",
-                pdfUrl: "sample-15.pdf"
-            }
-        ];
-
-        // Opens a PDF in a separate browser window (not just a tab).
-        // Width/height are what make browsers spawn a window rather than a tab;
-        // if a popup blocker or the user's settings override this, the href/target
-        // fallback still opens the file.
-        function openPdf(url) {
-            const w = Math.min(1100, screen.availWidth - 100);
-            const h = Math.min(900, screen.availHeight - 100);
-            const left = (screen.availWidth - w) / 2;
-            const top = (screen.availHeight - h) / 2;
-            window.open(url, '_blank', `noopener,noreferrer,width=${w},height=${h},left=${left},top=${top}`);
-            return false;
-        }
-
-        function renderPortfolio() {
-            const portfolio = document.getElementById('portfolio');
-            
-            samples.forEach((sample, index) => {
-                const card = document.createElement('div');
-                card.className = 'sample-card';
-                
-                card.innerHTML = `
-                    <div class="pdf-preview">
-                        <div class="pdf-icon">📄</div>
-                    </div>
-                    <div class="sample-content">
-                        <h3>${sample.title}</h3>
-                        <div class="sample-meta">
-                            <span class="meta-tag">${sample.organization}</span>
-                            <span class="meta-tag highlight">${sample.category}</span>
-                        </div>
-                        <p class="sample-description">${sample.description}</p>
-                        <div class="sample-actions">
-                            <a href="${sample.pdfUrl}" class="btn btn-primary" target="_blank" rel="noopener" onclick="return openPdf('${sample.pdfUrl}')">Read →</a>
-                        </div>
-                    </div>
-                `;
-                
-                portfolio.appendChild(card);
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', renderPortfolio);
-    </script>
-
-</body></html>
+</body>
+</html>
